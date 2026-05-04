@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "totem-helper",
+  "version": "${version}",
+  "name": "Totem Helper",
+  "description": "Auto-equips totem of undying in singleplayer",
+  "authors": ["player"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.totemhelper.TotemHelperMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.1"
+  }
+}

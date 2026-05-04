@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+DIR="$(cd "$(dirname "$0")" && pwd)"
+WRAPPER_JAR="$DIR/gradle/wrapper/gradle-wrapper.jar"
+
+if [ ! -f "$WRAPPER_JAR" ] || [ "$(wc -c < "$WRAPPER_JAR")" -lt 1000 ]; then
+  echo "Downloading Gradle wrapper jar..."
+  curl -sL "https://github.com/nicowillis/gradle-wrapper/raw/main/gradle-wrapper.jar" \
+    -o "$WRAPPER_JAR" 2>/dev/null || \
+  curl -sL "https://repo.gradle.org/gradle/libs-releases-local/org/gradle/gradle-wrapper/8.8/gradle-wrapper-8.8.jar" \
+    -o "$WRAPPER_JAR" 2>/dev/null || true
+fi
+
+exec java -jar "$WRAPPER_JAR" "$@"
